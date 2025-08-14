@@ -6,12 +6,20 @@ const typeDefs = `
         hello: String!
         greet(name: String): String!
     }
+
+    type Mutation {
+        add(a: Int!, b:Int!): Int!
+    }
 `;
 
 const resolvers = {
     Query: {
         hello: () => 'Hello World',
         greet: (_, {name}) => `Hello ${name|| 'Anonymous'}!`
+    },
+
+    Mutation: {
+        add: (_, {a, b}) => a + b
     }
 };
 
